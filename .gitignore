@@ -1,0 +1,12 @@
+# Dépendances Node.js
+node_modules/
+
+# Variables d'environnement locales
+.env
+
+# Journaux et fichiers temporaires
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,43 @@
+/* Styles personnalisés en complément de Bootstrap 5 */
+body {
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.card {
+  border: 0;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+  border-radius: 0.65rem;
+}
+
+.table thead th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #495057;
+  border-bottom-width: 1px;
+}
+
+.badge-numero {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.chart-container {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+
+footer {
+  background-color: #ffffff;
+  border-top: 1px solid #dee2e6;
+}
+

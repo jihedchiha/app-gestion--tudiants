@@ -1,0 +1,89 @@
+<% if (errors && errors.length > 0) { %>
+  <div class="alert alert-danger" role="alert">
+    <strong>Veuillez corriger les erreurs suivantes :</strong>
+    <ul class="mb-0 mt-2">
+      <% errors.forEach((err) => { %>
+        <li><%= err %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<div class="mb-3">
+  <label for="numero" class="form-label">Numéro d'étudiant *</label>
+  <input
+    type="text"
+    class="form-control <%= isEdit ? 'bg-light' : '' %>"
+    id="numero"
+    name="numero"
+    value="<%= etudiant.numero || '' %>"
+    placeholder="Ex : ETU2026001"
+    <%= isEdit ? 'readonly' : 'required' %>
+  />
+  <% if (isEdit) { %>
+    <div class="form-text">Le numéro d'étudiant est l'identifiant unique et ne peut pas être modifié.</div>
+  <% } %>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <label for="nom" class="form-label">Nom *</label>
+    <input
+      type="text"
+      class="form-control"
+      id="nom"
+      name="nom"
+      value="<%= etudiant.nom || '' %>"
+      placeholder="Ex : Benali"
+      required
+    />
+  </div>
+  <div class="col-md-6">
+    <label for="prenom" class="form-label">Prénom *</label>
+    <input
+      type="text"
+      class="form-control"
+      id="prenom"
+      name="prenom"
+      value="<%= etudiant.prenom || '' %>"
+      placeholder="Ex : Yasmine"
+      required
+    />
+  </div>
+</div>
+
+<div class="mb-3">
+  <label for="email" class="form-label">Adresse email *</label>
+  <input
+    type="email"
+    class="form-control"
+    id="email"
+    name="email"
+    value="<%= etudiant.email || '' %>"
+    placeholder="Ex : yasmine.benali@exemple.com"
+    required
+  />
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <label for="filiere" class="form-label">Filière *</label>
+    <select class="form-select" id="filiere" name="filiere" required>
+      <option value="" disabled <%= !etudiant.filiere ? 'selected' : '' %>>-- Choisir une filière --</option>
+      <% filieres.forEach((f) => { %>
+        <option value="<%= f %>" <%= etudiant.filiere === f ? 'selected' : '' %>><%= f %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="col-md-6">
+    <label for="niveau" class="form-label">Niveau *</label>
+    <select class="form-select" id="niveau" name="niveau" required>
+      <option value="" disabled <%= !etudiant.niveau ? 'selected' : '' %>>-- Choisir un niveau --</option>
+      <% niveaux.forEach((n) => { %>
+        <option value="<%= n %>" <%= etudiant.niveau === n ? 'selected' : '' %>><%= n %></option>
+      <% }) %>
+    </select>
+  </div>
+</div>
+
