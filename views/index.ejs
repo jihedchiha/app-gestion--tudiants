@@ -1,14 +1,27 @@
 <%- include('partials/header') %>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+<%
+  // Associe chaque filière à une classe de badge colorée
+  function getFiliereClass(filiere) {
+    const map = {
+      'Génie Informatique': 'filiere-info',
+      'Génie Civil': 'filiere-civil',
+      'Génie Électrique': 'filiere-elec',
+      'Génie Industriel': 'filiere-indus'
+    };
+    return map[filiere] || 'filiere-default';
+  }
+%>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
   <div>
-    <h1 class="h3 fw-bold mb-1">
-      Liste des étudiants
-      <span class="badge bg-primary-subtle text-primary fs-6 align-middle ms-1"><%= etudiants.length %></span>
-    </h1>
-    <p class="text-muted mb-0 small">Gérez les inscriptions, filtrez par filière ou niveau et exportez vos données.</p>
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <h1 class="h3 page-title mb-0">Liste des étudiants</h1>
+      <span class="pill-badge filiere-info"><%= etudiants.length %></span>
+    </div>
+    <p class="page-subtitle mb-0">Gérez les inscriptions, filtrez par filière ou niveau et exportez vos données.</p>
   </div>
-  <div class="d-flex gap-2">
+  <div class="d-flex flex-wrap gap-2">
     <%
       const exportParams = new URLSearchParams();
       if (filters.q) exportParams.set('q', filters.q);
@@ -26,21 +39,24 @@
 </div>
 
 <!-- Barre de recherche et filtres -->
-<div class="card p-3 mb-4">
-  <form action="/" method="GET" class="row g-2 align-items-end">
+<div class="card p-3 p-md-4 mb-4">
+  <form action="/" method="GET" class="row g-3 align-items-end">
     <div class="col-12 col-md-4">
-      <label for="q" class="form-label small text-muted mb-1">Recherche (numéro, nom, prénom)</label>
-      <input
-        type="text"
-        class="form-control"
-        id="q"
-        name="q"
-        value="<%= filters.q %>"
-        placeholder="Ex : Benali ou ETU2026001..."
-      />
+      <label for="q" class="form-label">Recherche</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          id="q"
+          name="q"
+          value="<%= filters.q %>"
+          placeholder="Numéro, nom ou prénom..."
+        />
+      </div>
     </div>
     <div class="col-6 col-md-3">
-      <label for="filiere" class="form-label small text-muted mb-1">Filière</label>
+      <label for="filiere" class="form-label">Filière</label>
       <select class="form-select" id="filiere" name="filiere">
         <option value="">Toutes les filières</option>
         <% filieres.forEach((f) => { %>
@@ -49,7 +65,7 @@
       </select>
     </div>
     <div class="col-6 col-md-3">
-      <label for="niveau" class="form-label small text-muted mb-1">Niveau</label>
+      <label for="niveau" class="form-label">Niveau</label>
       <select class="form-select" id="niveau" name="niveau">
         <option value="">Tous les niveaux</option>
         <% niveaux.forEach((n) => { %>
@@ -59,7 +75,7 @@
     </div>
     <div class="col-12 col-md-2 d-flex gap-2">
       <button type="submit" class="btn btn-dark flex-grow-1">
-        <i class="bi bi-search me-1"></i>Filtrer
+        <i class="bi bi-funnel me-1"></i>Filtrer
       </button>
       <% if (filters.q || filters.filiere || filters.niveau) { %>
         <a href="/" class="btn btn-outline-secondary" title="Réinitialiser les filtres">
@@ -74,22 +90,24 @@
 <div class="card overflow-hidden">
   <% if (etudiants.length === 0) { %>
     <div class="p-5 text-center text-muted">
-      <i class="bi bi-inbox display-4 d-block mb-3"></i>
-      <p class="mb-3">Aucun étudiant trouvé.</p>
+      <div class="brand-icon brand-icon-lg mb-3 opacity-75">
+        <i class="bi bi-inbox"></i>
+      </div>
+      <h2 class="h6 fw-bold text-dark mb-1">Aucun étudiant trouvé</h2>
+      <p class="small mb-3">Essayez de modifier vos filtres ou ajoutez un nouvel étudiant.</p>
       <% if (filters.q || filters.filiere || filters.niveau) { %>
-        <a href="/" class="btn btn-outline-primary btn-sm">Afficher tous les étudiants</a>
+        <a href="/" class="btn btn-outline-secondary btn-sm">Afficher tous les étudiants</a>
       <% } else { %>
         <a href="/etudiants/ajouter" class="btn btn-primary btn-sm">Ajouter un premier étudiant</a>
       <% } %>
     </div>
   <% } else { %>
     <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0">
-        <thead class="table-light">
+      <table class="table table-modern mb-0">
+        <thead>
           <tr>
             <th>Numéro</th>
-            <th>Nom</th>
-            <th>Prénom</th>
+            <th>Étudiant</th>
             <th>Email</th>
             <th>Filière</th>
             <th>Niveau</th>
@@ -98,24 +116,39 @@
         </thead>
         <tbody>
           <% etudiants.forEach((etu) => { %>
+            <%
+              const initiales = ((etu.prenom?.[0] || '') + (etu.nom?.[0] || '')).toUpperCase();
+            %>
             <tr>
               <td>
-                <span class="badge bg-secondary-subtle text-dark badge-numero"><%= etu.numero %></span>
+                <span class="badge-numero"><%= etu.numero %></span>
               </td>
-              <td class="fw-semibold"><%= etu.nom %></td>
-              <td><%= etu.prenom %></td>
               <td>
-                <a href="mailto:<%= etu.email %>" class="text-decoration-none"><%= etu.email %></a>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="avatar-initials"><%= initiales %></span>
+                  <div>
+                    <div class="fw-semibold text-dark"><%= etu.nom %> <%= etu.prenom %></div>
+                  </div>
+                </div>
               </td>
-              <td><span class="badge bg-info-subtle text-info-emphasis"><%= etu.filiere %></span></td>
-              <td><span class="badge bg-light text-dark border"><%= etu.niveau %></span></td>
+              <td>
+                <a href="mailto:<%= etu.email %>" class="text-decoration-none text-muted small">
+                  <i class="bi bi-envelope me-1"></i><%= etu.email %>
+                </a>
+              </td>
+              <td>
+                <span class="pill-badge <%= getFiliereClass(etu.filiere) %>"><%= etu.filiere %></span>
+              </td>
+              <td>
+                <span class="pill-badge niveau-badge"><%= etu.niveau %></span>
+              </td>
               <td class="text-end text-nowrap">
                 <a
                   href="/etudiants/<%= encodeURIComponent(etu.numero) %>/modifier"
-                  class="btn btn-sm btn-outline-primary me-1"
+                  class="btn btn-sm btn-outline-secondary me-1"
                   title="Modifier"
                 >
-                  <i class="bi bi-pencil-square"></i>
+                  <i class="bi bi-pencil-square text-primary"></i>
                   <span class="d-none d-lg-inline ms-1">Modifier</span>
                 </a>
                 <button
@@ -143,17 +176,19 @@
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="deleteModalLabel">Confirmer la suppression</h5>
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="deleteModalLabel">Confirmer la suppression</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
       </div>
       <div class="modal-body">
         Êtes-vous sûr de vouloir supprimer l'étudiant <strong id="deleteStudentName"></strong>
-        (<span class="badge bg-secondary-subtle text-dark badge-numero" id="deleteStudentNumero"></span>) ?
-        <p class="text-danger small mt-2 mb-0">Cette action est irréversible.</p>
+        (<span class="badge-numero" id="deleteStudentNumero"></span>) ?
+        <p class="text-danger small mt-2 mb-0">
+          <i class="bi bi-exclamation-circle me-1"></i>Cette action est définitive et irréversible.
+        </p>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
         <form id="deleteForm" method="POST" action="">
           <button type="submit" class="btn btn-danger">
             <i class="bi bi-trash me-1"></i>Supprimer définitivement
@@ -181,4 +216,3 @@
 </script>
 
 <%- include('partials/footer') %>
-

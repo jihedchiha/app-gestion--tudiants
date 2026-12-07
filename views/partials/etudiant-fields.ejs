@@ -1,7 +1,9 @@
 <% if (errors && errors.length > 0) { %>
-  <div class="alert alert-danger" role="alert">
-    <strong>Veuillez corriger les erreurs suivantes :</strong>
-    <ul class="mb-0 mt-2">
+  <div class="alert alert-danger mb-4" role="alert">
+    <div class="fw-semibold mb-1">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>Veuillez corriger les erreurs suivantes :
+    </div>
+    <ul class="mb-0 ps-3">
       <% errors.forEach((err) => { %>
         <li><%= err %></li>
       <% }) %>
@@ -11,17 +13,22 @@
 
 <div class="mb-3">
   <label for="numero" class="form-label">Numéro d'étudiant *</label>
-  <input
-    type="text"
-    class="form-control <%= isEdit ? 'bg-light' : '' %>"
-    id="numero"
-    name="numero"
-    value="<%= etudiant.numero || '' %>"
-    placeholder="Ex : ETU2026001"
-    <%= isEdit ? 'readonly' : 'required' %>
-  />
+  <div class="input-group">
+    <span class="input-group-text"><i class="bi bi-hash"></i></span>
+    <input
+      type="text"
+      class="form-control"
+      id="numero"
+      name="numero"
+      value="<%= etudiant.numero || '' %>"
+      placeholder="Ex : ETU2026001"
+      <%= isEdit ? 'readonly' : 'required' %>
+    />
+  </div>
   <% if (isEdit) { %>
-    <div class="form-text">Le numéro d'étudiant est l'identifiant unique et ne peut pas être modifié.</div>
+    <div class="form-text text-muted">
+      <i class="bi bi-lock-fill me-1"></i>Le numéro d'étudiant est un identifiant unique et ne peut pas être modifié.
+    </div>
   <% } %>
 </div>
 
@@ -54,15 +61,18 @@
 
 <div class="mb-3">
   <label for="email" class="form-label">Adresse email *</label>
-  <input
-    type="email"
-    class="form-control"
-    id="email"
-    name="email"
-    value="<%= etudiant.email || '' %>"
-    placeholder="Ex : yasmine.benali@exemple.com"
-    required
-  />
+  <div class="input-group">
+    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+    <input
+      type="email"
+      class="form-control"
+      id="email"
+      name="email"
+      value="<%= etudiant.email || '' %>"
+      placeholder="Ex : yasmine.benali@exemple.com"
+      required
+    />
+  </div>
 </div>
 
 <div class="row g-3 mb-4">
@@ -86,4 +96,3 @@
     </select>
   </div>
 </div>
-

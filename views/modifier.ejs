@@ -2,19 +2,22 @@
 
 <div class="row justify-content-center">
   <div class="col-12 col-lg-8">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h1 class="h3 fw-bold mb-0">Modifier l'étudiant</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <h1 class="h3 page-title mb-1">Modifier l'étudiant</h1>
+        <p class="page-subtitle mb-0">Mettez à jour les informations de l'étudiant sélectionné.</p>
+      </div>
       <a href="/" class="btn btn-outline-secondary btn-sm">
         <i class="bi bi-arrow-left me-1"></i>Retour à la liste
       </a>
     </div>
 
-    <div class="card p-4">
+    <div class="card p-4 p-md-5">
       <form action="/etudiants/<%= encodeURIComponent(etudiant.numero) %>/modifier" method="POST">
         <%- include('partials/etudiant-fields', { isEdit: true }) %>
 
-        <div class="d-flex justify-content-end gap-2">
-          <a href="/" class="btn btn-light">Annuler</a>
+        <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+          <a href="/" class="btn btn-outline-secondary">Annuler</a>
           <button type="submit" class="btn btn-primary">
             <i class="bi bi-save me-1"></i>Mettre à jour
           </button>
@@ -25,4 +28,3 @@
 </div>
 
 <%- include('partials/footer') %>
-
