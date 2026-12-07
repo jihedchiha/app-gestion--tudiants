@@ -93,7 +93,7 @@
       <div class="brand-icon brand-icon-lg mb-3 opacity-75">
         <i class="bi bi-inbox"></i>
       </div>
-      <h2 class="h6 fw-bold text-dark mb-1">Aucun étudiant trouvé</h2>
+      <h2 class="h6 fw-bold text-main mb-1">Aucun étudiant trouvé</h2>
       <p class="small mb-3">Essayez de modifier vos filtres ou ajoutez un nouvel étudiant.</p>
       <% if (filters.q || filters.filiere || filters.niveau) { %>
         <a href="/" class="btn btn-outline-secondary btn-sm">Afficher tous les étudiants</a>
@@ -127,7 +127,7 @@
                 <div class="d-flex align-items-center gap-2">
                   <span class="avatar-initials"><%= initiales %></span>
                   <div>
-                    <div class="fw-semibold text-dark"><%= etu.nom %> <%= etu.prenom %></div>
+                    <div class="fw-semibold text-main"><%= etu.nom %> <%= etu.prenom %></div>
                   </div>
                 </div>
               </td>

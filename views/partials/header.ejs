@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><%= title %> — Gestion des Étudiants</title>
+  <!-- Applique immédiatement le thème mémorisé (sombre par défaut) sans flash visuel -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.documentElement.setAttribute('data-bs-theme', savedTheme);
+    })();
+  </script>
   <!-- Police moderne Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,6 +75,15 @@
           </ul>
 
           <div class="d-flex align-items-center gap-2 pt-2 pt-lg-0">
+            <button
+              type="button"
+              id="themeToggle"
+              class="btn btn-theme-toggle"
+              title="Basculer thème clair / sombre"
+              aria-label="Basculer thème clair / sombre"
+            >
+              <i class="bi bi-sun-fill" id="themeIcon"></i>
+            </button>
             <span class="user-chip">
               <i class="bi bi-person-circle text-primary"></i>
               <span><%= currentUser.username %></span>
@@ -80,6 +97,16 @@
         </div>
       </div>
     </nav>
+  <% } else { %>
+    <button
+      type="button"
+      id="themeToggle"
+      class="btn btn-theme-toggle floating-theme-toggle"
+      title="Basculer thème clair / sombre"
+      aria-label="Basculer thème clair / sombre"
+    >
+      <i class="bi bi-sun-fill" id="themeIcon"></i>
+    </button>
   <% } %>
 
   <main class="container py-4 flex-grow-1 page-content">

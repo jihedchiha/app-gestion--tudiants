@@ -12,5 +12,33 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"
   ></script>
+
+  <!-- Gestion du bouton thème Clair / Sombre -->
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('themeToggle');
+      const iconEl = document.getElementById('themeIcon');
+
+      function syncThemeIcon(theme) {
+        if (!iconEl) return;
+        iconEl.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+      }
+
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      syncThemeIcon(currentTheme);
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const prev = document.documentElement.getAttribute('data-theme') || 'dark';
+          const next = prev === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          document.documentElement.setAttribute('data-bs-theme', next);
+          localStorage.setItem('theme', next);
+          syncThemeIcon(next);
+          window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

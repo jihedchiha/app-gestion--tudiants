@@ -158,9 +158,21 @@
   const niveauData = <%- JSON.stringify(parNiveau) %>;
 
   Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
-  Chart.defaults.color = '#64748b';
 
-  new Chart(document.getElementById('filiereChart'), {
+  function getChartColors(theme) {
+    const isDark = theme === 'dark';
+    return {
+      text: isDark ? '#94a3b8' : '#64748b',
+      grid: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.06)',
+      surface: isDark ? '#111827' : '#ffffff'
+    };
+  }
+
+  const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  const colors = getChartColors(initialTheme);
+  Chart.defaults.color = colors.text;
+
+  const filiereChart = new Chart(document.getElementById('filiereChart'), {
     type: 'doughnut',
     data: {
       labels: filiereData.map((d) => d.label),
@@ -168,8 +180,8 @@
         {
           label: 'Étudiants',
           data: filiereData.map((d) => d.total),
-          backgroundColor: ['#4f46e5', '#f59e0b', '#0ea5e9', '#10b981'],
-          borderColor: '#ffffff',
+          backgroundColor: ['#6366f1', '#f59e0b', '#0ea5e9', '#10b981'],
+          borderColor: colors.surface,
           borderWidth: 3,
           hoverOffset: 6
         }
@@ -182,13 +194,13 @@
       plugins: {
         legend: {
           position: 'bottom',
-          labels: { usePointStyle: true, padding: 16 }
+          labels: { usePointStyle: true, padding: 16, color: colors.text }
         }
       }
     }
   });
 
-  new Chart(document.getElementById('niveauChart'), {
+  const niveauChart = new Chart(document.getElementById('niveauChart'), {
     type: 'bar',
     data: {
       labels: niveauData.map((d) => d.label),
@@ -196,7 +208,7 @@
         {
           label: "Nombre d'étudiants",
           data: niveauData.map((d) => d.total),
-          backgroundColor: ['#4f46e5', '#0ea5e9', '#10b981'],
+          backgroundColor: ['#6366f1', '#0ea5e9', '#10b981'],
           borderRadius: 8,
           maxBarThickness: 56
         }
@@ -210,15 +222,31 @@
       },
       scales: {
         x: {
-          grid: { display: false }
+          grid: { display: false },
+          ticks: { color: colors.text }
         },
         y: {
           beginAtZero: true,
-          grid: { color: 'rgba(15, 23, 42, 0.06)' },
-          ticks: { precision: 0 }
+          grid: { color: colors.grid },
+          ticks: { precision: 0, color: colors.text }
         }
       }
     }
+  });
+
+  // Met à jour les graphiques en direct lors du changement de thème
+  window.addEventListener('themechange', (event) => {
+    const nextColors = getChartColors(event.detail.theme);
+    Chart.defaults.color = nextColors.text;
+
+    filiereChart.data.datasets[0].borderColor = nextColors.surface;
+    filiereChart.options.plugins.legend.labels.color = nextColors.text;
+    filiereChart.update();
+
+    niveauChart.options.scales.x.ticks.color = nextColors.text;
+    niveauChart.options.scales.y.ticks.color = nextColors.text;
+    niveauChart.options.scales.y.grid.color = nextColors.grid;
+    niveauChart.update();
   });
 </script>
 
